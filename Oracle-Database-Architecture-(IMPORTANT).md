@@ -287,7 +287,7 @@ The file got created.
 
 initora.ora
 
-# **In pfile all the values are here. The location of control file is there.**
+# **In pfile all the parameter values are here. The location of control files is there.**
 
 To see the file in sql prompt:
 
