@@ -322,3 +322,20 @@ Select table_name from dict;
 To see the database name and opening mode:
 
 Select name, open_modr from v$database;
+
+# **# what is cache HIT ?**
+
+**When required data block is already present in Buffer cache it is called cache Hit.**
+
+**e.g - you are studying, Book is already on your table, so you don't need to go to cupboard. This is cache Hit**
+
+# **# what is cache Miss ?**
+
+**When required data block is not present in Buffer cache it is called cache Miss.**
+
+**e.g - you need a book, but book is not on table. you must go to cupboard. This is cache Miss**
+
+
+
+
+
