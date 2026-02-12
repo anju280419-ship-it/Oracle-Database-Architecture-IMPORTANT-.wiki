@@ -140,7 +140,7 @@ Now all the places have a size like say the size of sql area has a size of 5 MB.
 
 # **1. When a user gets connected to a database they connects to the instance of the database. The instance is a combination of System Global Area and Background Process.**
 
-**# 2. When the user connects the instance a process called User Process is created. In the server side there is also a process generated called Server Process.**
+# **2. When the user connects the instance a process called User Process is created. In the server side there is also a process generated called Server Process.**
 
 <img width="852" height="458" alt="image" src="https://github.com/user-attachments/assets/985512bc-9877-475e-bac5-9462c5de55d0" />
 
@@ -148,21 +148,21 @@ Now all the places have a size like say the size of sql area has a size of 5 MB.
 
 **For every User there is a unique and dedicated User Process and Server Process. The query written by the user will be carried by the user process to the instance. The server process receives the query. Then it performs certain tasks.**
 
-**3. First Task: Parse the query: It breaks the query into pieces (depends on the server process whether it is into individual characters or individual words) and generate a hash code. This hash code generated will be stored into Library Cache of Shared Pool of System Global Area**.**
+# **3. First Task: Parse the query: It breaks the query into pieces (depends on the server process whether it is into individual characters or individual words) and generate a hash code. This hash code generated will be stored into Library Cache of Shared Pool of System Global Area**.**
 
 <img width="768" height="176" alt="image" src="https://github.com/user-attachments/assets/b6839fba-ab29-4e85-b160-be30440b31d7" />
 
-4. Then the server process do a syntax check on the Library Cache. If there is a syntax error then server process returns the query and the syntax error to user process. If there is no error the query moves to data dictionary.
+ # **4. Then the server process do a syntax check on the Library Cache. If there is a syntax error then server process returns the query and the syntax error to user process. If there is no error the query moves to data dictionary.
 
 <img width="634" height="150" alt="image" src="https://github.com/user-attachments/assets/c718ad93-c44c-4ff5-a654-001ab00fbc64" />
 
-**5. Server process do a semantic check on this data dictionary. Like the query has entered a table or view which doesn't exist on the database, or a field requested by user is not present in the requested table or view. That's not a syntax error, so it will come to this layer. So in this semantic this will caught. Then the server process will return this error to the user process.**
+# **5. Server process do a semantic check on this data dictionary. Like the query has entered a table or view which doesn't exist on the database, or a field requested by user is not present in the requested table or view. That's not a syntax error, so it will come to this layer. So in this semantic this will caught. Then the server process will return this error to the user process.**
 
 <img width="563" height="158" alt="image" src="https://github.com/user-attachments/assets/e3dd22c2-94d2-4ae0-9ab0-2fc623c37818" />
 
-**6. If all the above checks passes the server process then checks whether the user has permission to execute this query or not. All this checks are done in this data dictionary layer.**
+# **6. If all the above checks passes the server process then checks whether the user has permission to execute this query or not. All this checks are done in this data dictionary layer.**
 
-**7. Once all the checking is done then the server process comes to Optimizer.**
+# **7. Once all the checking is done then the server process comes to Optimizer.**
 
 <img width="398" height="258" alt="image" src="https://github.com/user-attachments/assets/32d906c5-6c0c-49c0-af1f-b9e23004dfd4" />
 
@@ -170,7 +170,7 @@ Now all the places have a size like say the size of sql area has a size of 5 MB.
 
 # **9. Server Process comes to data File and finds the data block where the data of the user query is stored and takes the copy of that data block and takes it to Data Base Buffer Area of System Global Area.**
 
-10. Server Process takes the data block of user query and takes it to this area. Currently that block is called clean block. From here the Server Process returns the output.
+# **10. Server Process takes the data block of user query and takes it to this area. Currently that block is called clean block. From here the Server Process returns the output.
 
 # **Execution process of DML Queries: For example user has run this "Update employees set salary = 15000 where employee_id=102;"**
 
