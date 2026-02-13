@@ -5,7 +5,7 @@
 # **It tells the database :**
 **1. How much memory to use**
 
-**2. what the database name is******
+**2. what the database name is**
 
 **3. How many users can connect**
 
