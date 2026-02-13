@@ -15,7 +15,7 @@
 
 # **Parameter Files = Database settings file**
 
-**In Oracle Database When Oracle starts, it first reads the paramater file. If the parameter file is missing or incorrect the database will not start.**
+**In Oracle Database, When Oracle starts, it first reads the paramater file. If the parameter file is missing or incorrect the database will not start.**
 
 #  Types of Perameter Files :
 
