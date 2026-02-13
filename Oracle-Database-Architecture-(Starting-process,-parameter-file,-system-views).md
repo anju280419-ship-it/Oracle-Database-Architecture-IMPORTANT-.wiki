@@ -31,39 +31,41 @@
 
 **3. Open state:- In open state server reads the data files. If any data file is missing physically which are written in control file then it will also not start.**
 
-**Shutdown immediate PS -ef | grep prod**
+**Shutdown immediate 
+
+PS -ef | grep prod**
 
 <img width="992" height="247" alt="image" src="https://github.com/user-attachments/assets/79bf44f1-a452-4560-8144-5d3951fd77f2" />
 
-No output. Only the process of the grep command.
+**No output. Only the process of the grep command.**
 
-Startup nomount
+**Startup nomount**
 
-PS -ef | grep prod
+**PS -ef | grep prod**
 
 <img width="605" height="716" alt="image" src="https://github.com/user-attachments/assets/d522f0a3-a55f-4dfc-bf0a-473f3d84646f" />
 
-Many output. Many processes of prod database.
+**Many output. Many processes of prod database.**
 
 <img width="605" height="716" alt="image" src="https://github.com/user-attachments/assets/8c6bf885-85c8-4685-87f6-809920649a3f" />
 
-All the background processes like log writer, checkpoint and database writer. DBWn there can be multiple the number states which number they are.
+**All the background processes like log writer, checkpoint and database writer. DBWn there can be multiple the number states which number they are.**
 
-Alter database mount;
+**Alter database mount;**
 
 <img width="290" height="127" alt="image" src="https://github.com/user-attachments/assets/6f3933a8-bf82-4d7c-b11c-6f637f041e88" />
 
-Mount state server read control file..
+**Mount state server read control file..**
 
-Alter database open;
+**Alter database open;**
 
 <img width="290" height="127" alt="image" src="https://github.com/user-attachments/assets/d322d30d-2c5f-4879-a1c4-9724d2996a76" />
 
-Open state
+**Open state**
 
-Startup command has these 3 process run together.
+**Startup command has these 3 process run together.**
 
-Show parameter control_files;
+**Show parameter control_files;**
 
 <img width="733" height="182" alt="image" src="https://github.com/user-attachments/assets/40cce1be-6a66-4243-82a5-f56e61804814" />
 
@@ -99,9 +101,9 @@ Select name, type, value, ISSYS_MODIFIABLE from v$parameter where lower(name) li
 
 # **How to know Downtime Required or not?**
 
-Step 1:
+**Step 1:**
 
-SELECT name, ISSYS_modifiable From v$parameter Where name = 'parameter_name';
+**SELECT name, ISSYS_modifiable From v$parameter Where name = 'parameter_name';**
 
 # **There are 3 values for ISSYS_MODIFIABLE:**
 
