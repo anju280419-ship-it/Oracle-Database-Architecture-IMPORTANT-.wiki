@@ -1,0 +1,164 @@
+# **1. How to check SGA size**
+
+**show parameter sga**
+
+<img width="500" height="100" alt="image" src="https://github.com/user-attachments/assets/be672f1b-05f1-418c-bc87-80452e2199ed" />
+
+# **2. How to check database up/running**
+
+**select status from v$instance**
+
+<img width="300" height="100" alt="image" src="https://github.com/user-attachments/assets/917e0cd6-649b-4083-b5f5-47ad8e26edc0" />
+
+**if status = OPEN then database is running**
+
+# **3. How to check Processes up/running**
+
+**show parameter processes**
+
+<img width="500" height="200" alt="image" src="https://github.com/user-attachments/assets/dc8c053d-a6e6-4ad6-b166-c8ec6b198572" />
+
+# **4. How to check Tablespace size**
+
+**select sum(bytes)/1024/1024 "size in MB" from dba_data_files;**
+
+<img width="500" height="150" alt="image" src="https://github.com/user-attachments/assets/20459d6d-fc8d-4118-a2d7-405d8c3c1976" />
+
+# **5. How to resize datafile**
+
+**alter database datafile **
+
+# **6. How to offline datafile**
+
+# **7. How to change processes parameter value**
+
+# **8. How to check archive location**
+
+# **9. How to check datafile location**
+
+# **10. How to check controlfile location**
+
+# **11. How to check password file location**
+
+# **12. How to check alert log file location**
+
+# **13. How to check redolog file location**
+
+# **14. How to drop tablespace**
+
+# **15. How to drop datafile**
+
+# **16. How to create pfile from spfile**
+
+# **17. How to create spfile from pfile**
+
+# **18. How to check maxsize of the datafile**
+
+# **19. How to create bigfile Tablespace**
+
+**create bigfile tablespace anjali datafile '/u01/app/oracle/oradata/PROD/anjali01.dbf' size 100M autoextend on;**
+
+<img width="1000" height="400" alt="image" src="https://github.com/user-attachments/assets/c545a947-6b5d-4de6-ab0d-a333e6aaf253" />
+
+
+# **20. How to create temporary tablepsace**
+
+# **21. How to create undo tablespace**
+
+**create undo tablespace undotbs3 datafile'/u01/app/oracle/oradata/PROD/undotbs03.dbf'size 200M;**
+
+<img width="1000" height="500" alt="image" src="https://github.com/user-attachments/assets/fbccb09f-6681-4f3e-b6ba-08346d194279" />
+
+# **22. How to start database nomount**
+
+# **23. How to start database mount**
+
+# **24. How to switch logfile**
+
+# **25. Create tablespace myprod and datafile myprod01.dbf**
+
+# **26. Create user SHA**
+
+**create user sha identified by welcome;**
+
+<img width="1000" height="100" alt="image" src="https://github.com/user-attachments/assets/a40d3120-2a58-4b53-bd08-906ca63353a9" />
+
+<img width="500" height="500" alt="image" src="https://github.com/user-attachments/assets/76020366-e1f7-413a-b559-ec7cd99e203c" />
+
+# **27. Give quota 2GB to user SHA**
+
+**alter user sha quota 2G on shadata;**
+
+<img width="300" height="100" alt="image" src="https://github.com/user-attachments/assets/1756e5a3-42db-43d7-914c-0354995191ac" />
+
+
+# **28. Increase the quota size 2GB to 5GB**
+
+# **29. Give system permission to user SHA**
+
+**grant create session,create table, create view to sha;**
+
+<img width="500" height="250" alt="image" src="https://github.com/user-attachments/assets/c3ff6b94-bfb2-4814-a504-59b5f8be909e" />
+
+# **30. Drop the user SHA**
+
+# **31. Create another user with your first name and Set myprod as default tablespace**
+
+<img width="500" height="150" alt="image" src="https://github.com/user-attachments/assets/d2f08ac6-2817-4c51-af02-09851d61267a" />
+<img width="800" height="150" alt="image" src="https://github.com/user-attachments/assets/65cb0200-b3fc-4cc3-b458-cf49f2c9f1e2" />
+
+
+
+# **32. Give system privileges permission to user**
+
+**grant create session, create table, create view to sha;**
+
+<img width="500" height="100" alt="image" src="https://github.com/user-attachments/assets/f505ee91-d770-4da5-af9f-c3a234871e2e" />
+
+
+# **33. Give select, Insert privileges of Employees table to your name user**
+
+# **34. Change the password of your name user**
+
+# **35. How to unlock user**
+
+# **36. How to check user login time**
+
+# **37. how to check user last login time**
+
+# **38. How to check users object privileges**
+
+**select * from tab;**
+
+<img width="500" height="100" alt="image" src="https://github.com/user-attachments/assets/24308fa5-173d-45d1-8444-d5f7a2cac87d" />
+
+
+# **39. How to check users system privileges**
+
+# **40. How to check active and inactive session**
+
+# **41. How to check how many usre in database**
+
+# **42. Create a synonym for hr.employees table**
+
+# **43. Write a script to grant all privileges of hr user to your name user**
+
+# **44. create a role rolename like Role_1**
+
+# **45. How to give system privileges to role_1**
+
+# **46. How to give object privileges to role_1**
+
+# **47. How to give role_1 privileges to new role**
+
+# **48. How to drop role**
+
+
+
+
+
+
+
+
+
+
