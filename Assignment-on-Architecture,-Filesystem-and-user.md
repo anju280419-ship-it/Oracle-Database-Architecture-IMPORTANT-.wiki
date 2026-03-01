@@ -102,6 +102,10 @@
 
 # **30. Drop the user SHA**
 
+**drop user anjali cascade;**
+
+<img width="300" height="80" alt="image" src="https://github.com/user-attachments/assets/2b6c5186-25af-49ec-8de0-eafcbe9e206e" />
+
 # **31. Create another user with your first name and Set myprod as default tablespace**
 
 <img width="500" height="150" alt="image" src="https://github.com/user-attachments/assets/d2f08ac6-2817-4c51-af02-09851d61267a" />
@@ -118,6 +122,11 @@
 
 # **33. Give select, Insert privileges of Employees table to your name user**
 
+**grant select,insert,update,delete on hr.employees to anjali;**
+
+<img width="500" height="150" alt="image" src="https://github.com/user-attachments/assets/b7eccb1b-4108-4d40-b762-a130b222bbfb" />
+
+
 # **34. Change the password of your name user**
 
 # **35. How to unlock user**
@@ -130,10 +139,26 @@
 
 **select * from tab;**
 
+
+
+
+
+
+
+
+
+
+
+
+
 <img width="500" height="100" alt="image" src="https://github.com/user-attachments/assets/24308fa5-173d-45d1-8444-d5f7a2cac87d" />
 
 
 # **39. How to check users system privileges**
+
+**select grantee,privilege from dba_sys_privs where grantee like 'ANJALI';**
+
+<img width="600" height="300" alt="image" src="https://github.com/user-attachments/assets/181deac1-9111-48f9-a3e7-4bfe5def812f" />
 
 # **40. How to check active and inactive session**
 
