@@ -114,6 +114,12 @@ initora.ora**
 
 # **24. How to switch logfile**
 
+**To perform manual log swithc we use - **
+
+**alter system swithc logfile;**
+
+<img width="400" height="100" alt="image" src="https://github.com/user-attachments/assets/019fd7f4-db94-44ab-a423-cb1bf9344963" />
+
 # **25. Create tablespace myprod and datafile myprod01.dbf**
 
 # **26. Create user SHA**
@@ -204,6 +210,11 @@ initora.ora**
 # **41. How to check how many usre in database**
 
 # **42. Create a synonym for hr.employees table**
+**To create synonym we have to conn with sysdba command is - **
+
+**create synonym employee for hr.employees;**
+
+<img width="500" height="100" alt="image" src="https://github.com/user-attachments/assets/9dc0d5f9-f527-409d-8f9d-2b1307656589" />
 
 # **43. Write a script to grant all privileges of hr user to your name user**
 
