@@ -33,6 +33,11 @@
 
 # **6. How to offline datafile**
 
+**alter tablespace sha offline;**
+
+<img width="300" height="80" alt="image" src="https://github.com/user-attachments/assets/e09b2898-83b1-4ef7-8cd0-ef0bff33b3b6" />
+
+<img width="1000" height="400" alt="image" src="https://github.com/user-attachments/assets/b3784895-4493-45a3-b76c-8774f2b7b21b" />
 
 
 # **7. How to change processes parameter value**
@@ -89,6 +94,14 @@ initora.ora**
 
 # **20. How to create temporary tablepsace**
 
+**create temporary tablespace temp05 tempfile '/u01/app/oracle/oradata/PROD/temp05.dbf' size 200M;**
+
+<img width="800" height="100" alt="image" src="https://github.com/user-attachments/assets/9332cb75-12a0-4478-b0f9-2eb23a5c63ba" />
+
+<img width="700" height="300" alt="image" src="https://github.com/user-attachments/assets/d3ef3fe8-4c60-4b4e-b3c7-b257b54a9dd6" />
+
+
+
 # **21. How to create undo tablespace**
 
 **create undo tablespace undotbs3 datafile'/u01/app/oracle/oradata/PROD/undotbs03.dbf'size 200M;**
@@ -121,6 +134,13 @@ initora.ora**
 <img width="400" height="100" alt="image" src="https://github.com/user-attachments/assets/019fd7f4-db94-44ab-a423-cb1bf9344963" />
 
 # **25. Create tablespace myprod and datafile myprod01.dbf**
+
+**create tablespace myprod datafile '/u01/app/oracle/oradata/PROD/myprod01.dbf' size 200M autoextend on maxsize 500M**
+
+<img width="1000" height="100" alt="image" src="https://github.com/user-attachments/assets/591c3f5e-ca85-4d3a-a493-90133686bdf6" />
+
+<img width="1000" height="500" alt="image" src="https://github.com/user-attachments/assets/ca1c7a3f-2284-43eb-ba02-4a9809e10d1c" />
+<img width="1000" height="400" alt="image" src="https://github.com/user-attachments/assets/6afea23a-6f93-4403-8c4f-c0852d18f445" />
 
 # **26. Create user SHA**
 
