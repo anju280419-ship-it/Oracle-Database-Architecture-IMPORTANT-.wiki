@@ -79,12 +79,13 @@ alter system set control_false = copy the path
 
 # **13. How to check redolog file location**
 
+<img width="1000" height="400" alt="image" src="https://github.com/user-attachments/assets/f3a461fa-04cb-4038-b33e-801451de6320" />
+
 # **14. How to drop tablespace**
 
 **drop tablespace myprod including contents and datafiles;**
 
 <img width="500" height="100" alt="image" src="https://github.com/user-attachments/assets/841fa046-d126-4e9c-bd30-f8220ffa4e0a" />
-
 
 # **15. How to drop datafile**
 
@@ -187,7 +188,6 @@ initora.ora**
 
 <img width="300" height="100" alt="image" src="https://github.com/user-attachments/assets/1756e5a3-42db-43d7-914c-0354995191ac" />
 
-
 # **28. Increase the quota size 2GB to 5GB**
 
 <img width="460" height="106" alt="image" src="https://github.com/user-attachments/assets/48be37b2-f9aa-42fd-8dd2-e3b154857877" />
@@ -222,7 +222,6 @@ initora.ora**
 **grant select,insert,update,delete on hr.employees to anjali;**
 
 <img width="500" height="150" alt="image" src="https://github.com/user-attachments/assets/b7eccb1b-4108-4d40-b762-a130b222bbfb" />
-
 
 # **34. Change the password of your name user**
 
