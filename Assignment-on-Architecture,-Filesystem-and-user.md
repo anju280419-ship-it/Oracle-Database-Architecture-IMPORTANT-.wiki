@@ -226,30 +226,23 @@ initora.ora**
 
 # **34. Change the password of your name user**
 
+<img width="500" height="100" alt="image" src="https://github.com/user-attachments/assets/84f7ef05-9a5c-457c-b41d-afa90dfc9d06" />
+
 # **35. How to unlock user**
+
+<img width="500" height="100" alt="image" src="https://github.com/user-attachments/assets/aec71bcf-2c7e-49c0-93d7-e1634a4c008c" />
 
 # **36. How to check user login time**
 
+<img width="1000" height="200" alt="image" src="https://github.com/user-attachments/assets/313b9728-4911-4054-ae6b-5526e0537d17" />
+
 # **37. how to check user last login time**
+
+<img width="1000" height="200" alt="image" src="https://github.com/user-attachments/assets/313b9728-4911-4054-ae6b-5526e0537d17" />
 
 # **38. How to check users object privileges**
 
-**select * from tab;**
-
-
-
-
-
-
-
-
-
-
-
-
-
-<img width="500" height="100" alt="image" src="https://github.com/user-attachments/assets/24308fa5-173d-45d1-8444-d5f7a2cac87d" />
-
+<img width="1000" height="500" alt="image" src="https://github.com/user-attachments/assets/5d2a6958-8c9a-4ef2-b27f-53aee25521d9" />
 
 # **39. How to check users system privileges**
 
@@ -259,7 +252,11 @@ initora.ora**
 
 # **40. How to check active and inactive session**
 
-# **41. How to check how many usre in database**
+<img width="500" height="100" alt="image" src="https://github.com/user-attachments/assets/fa60a0d7-328a-4f2a-a75c-9643b5bb8091" />
+
+# **41. How to check how many user in database**
+
+<img width="300" height="400" alt="image" src="https://github.com/user-attachments/assets/7d2bd65b-9ed5-40c8-83d8-3d1db792cc31" />
 
 # **42. Create a synonym for hr.employees table**
 **To create synonym we have to conn with sysdba command is - **
@@ -272,14 +269,24 @@ initora.ora**
 
 # **44. create a role rolename like Role_1**
 
+<img width="250" height="100" alt="image" src="https://github.com/user-attachments/assets/e9837e5f-c860-475e-bce2-5e5e122df756" />
+
 # **45. How to give system privileges to role_1**
+
+<img width="300" height="100" alt="image" src="https://github.com/user-attachments/assets/ddd72930-dbb9-455f-a02f-886c6f4bf93d" />
 
 # **46. How to give object privileges to role_1**
 
+<img width="400" height="100" alt="image" src="https://github.com/user-attachments/assets/b942a351-3b54-41ef-8b83-b1e3b341e50a" />
+
 # **47. How to give role_1 privileges to new role**
+
+<img width="400" height="100" alt="image" src="https://github.com/user-attachments/assets/e7d6156d-c10d-44ed-b6e5-5de455c06cf5" />
+
 
 # **48. How to drop role**
 
+<img width="300" height="100" alt="image" src="https://github.com/user-attachments/assets/cf8c7bc4-65c2-4f12-a24b-72fd9c5a608c" />
 
 
 
