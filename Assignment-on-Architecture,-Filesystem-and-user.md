@@ -57,9 +57,12 @@ alter system set control_false = copy the path
 
 <img width="1000" height="400" alt="image" src="https://github.com/user-attachments/assets/6c57a12c-b764-4e07-a2b6-a995ff429470" />
 
-
-
 # **9. How to check datafile location**
+
+**select file_id, file_name,tablespace_name from dba_data_files**
+
+<img width="764" height="552" alt="image" src="https://github.com/user-attachments/assets/e2c7ff35-1c33-40ca-965f-9a8d6cb41e23" />
+
 
 # **10. How to check controlfile location**
 
@@ -69,6 +72,8 @@ alter system set control_false = copy the path
 
 
 # **11. How to check password file location**
+
+<img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/eec40baa-7ddf-48fd-9540-b2729bd8d8c8" />
 
 # **12. How to check alert log file location**
 
@@ -82,6 +87,10 @@ alter system set control_false = copy the path
 
 
 # **15. How to drop datafile**
+
+<img width="1000" height="500" alt="image" src="https://github.com/user-attachments/assets/b66941b5-71e2-4998-9eab-326f9acb4215" />
+
+<img width="1000" height="500" alt="image" src="https://github.com/user-attachments/assets/36b91d8b-bc56-4fa2-a060-7e88cfde637e" />
 
 # **16. How to create pfile from spfile**
 
@@ -98,7 +107,14 @@ initora.ora**
 
 **create spfile from pfile**
 
+<img width="1000" height="200" alt="image" src="https://github.com/user-attachments/assets/a3f11e0c-1641-4273-af1f-d1b12470ef7b" />
+
 # **18. How to check maxsize of the datafile**
+
+**select file_id,file_name,tablespace_name,bytes/1024/1024 "SIZE IN MB",maxbytes/1024/1024 "MAX MB" from dba_data_files;**
+
+<img width="1000" height="500" alt="image" src="https://github.com/user-attachments/assets/fb191302-356b-4c23-86dd-57dde078e13d" />
+
 
 # **19. How to create bigfile Tablespace**
 
@@ -174,6 +190,8 @@ initora.ora**
 
 # **28. Increase the quota size 2GB to 5GB**
 
+<img width="460" height="106" alt="image" src="https://github.com/user-attachments/assets/48be37b2-f9aa-42fd-8dd2-e3b154857877" />
+
 # **29. Give system permission to user SHA**
 
 **grant create session,create table, create view to sha;**
@@ -190,7 +208,6 @@ initora.ora**
 
 <img width="500" height="150" alt="image" src="https://github.com/user-attachments/assets/d2f08ac6-2817-4c51-af02-09851d61267a" />
 <img width="800" height="150" alt="image" src="https://github.com/user-attachments/assets/65cb0200-b3fc-4cc3-b458-cf49f2c9f1e2" />
-
 
 
 # **32. Give system privileges permission to user**
