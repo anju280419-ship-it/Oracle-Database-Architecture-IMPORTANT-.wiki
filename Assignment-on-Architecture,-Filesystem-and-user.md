@@ -26,9 +26,14 @@
 
 # **5. How to resize datafile**
 
-**alter database datafile **
+**alter database datafile '/u01/app/oracle/oradata/PROD/d.dbf' resize 10M**
+
+<img width="700" height="600" alt="image" src="https://github.com/user-attachments/assets/fc4dc467-7cb3-48b8-943c-afcb1c5261c8" />
+
 
 # **6. How to offline datafile**
+
+
 
 # **7. How to change processes parameter value**
 
@@ -38,6 +43,11 @@
 
 # **10. How to check controlfile location**
 
+**Show parameter control_files;**
+
+<img width="500" height="150" alt="image" src="https://github.com/user-attachments/assets/dd2a0b55-6186-4c98-bc61-030998ab3b82" />
+
+
 # **11. How to check password file location**
 
 # **12. How to check alert log file location**
@@ -46,11 +56,27 @@
 
 # **14. How to drop tablespace**
 
+**drop tablespace myprod including contents and datafiles;**
+
+<img width="500" height="100" alt="image" src="https://github.com/user-attachments/assets/841fa046-d126-4e9c-bd30-f8220ffa4e0a" />
+
+
 # **15. How to drop datafile**
 
 # **16. How to create pfile from spfile**
 
+**create pfile from spfile**
+
+<img width="300" height="100" alt="image" src="https://github.com/user-attachments/assets/e1b65381-52e3-420c-9ec7-4dbb6dd681fd" />
+<img width="200" height="100" alt="image" src="https://github.com/user-attachments/assets/0056007e-d275-466c-b721-36e1c4d7ea0c" />
+
+**The file got created.
+
+initora.ora**
+
 # **17. How to create spfile from pfile**
+
+**create spfile from pfile**
 
 # **18. How to check maxsize of the datafile**
 
@@ -71,7 +97,20 @@
 
 # **22. How to start database nomount**
 
+**startup nomount**
+
+<img width="300" height="400" alt="image" src="https://github.com/user-attachments/assets/5a3ea598-8522-472d-a320-b9e6be21d6d0" />
+
+
 # **23. How to start database mount**
+
+**2 ways: 1 )  startup mount **
+
+<img width="400" height="150" alt="image" src="https://github.com/user-attachments/assets/78f9143a-406c-4b7f-a258-c593f43a61f6" />
+
+**and 2) if the database is started with nomount than alter database mount**
+
+<img width="200" height="100" alt="image" src="https://github.com/user-attachments/assets/938f6696-f27a-489b-a9f7-36b8302c3056" />
 
 # **24. How to switch logfile**
 
