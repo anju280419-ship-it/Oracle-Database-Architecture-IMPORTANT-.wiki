@@ -42,7 +42,22 @@
 
 # **7. How to change processes parameter value**
 
+*** * select name,value,issys_modifiable from v$ parameter were lower (name) like control _files;
+* path will show if issys_mode is false then we have to restart
+* show parameter spfile
+alter system set control_false = copy the path
+* shut down and then startup
+* * show parameter file **
+
+<img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/ba124351-c627-4edb-a001-727d854d7f36" />
+
 # **8. How to check archive location**
+
+**select name, sequence# from v$archived_log**
+
+<img width="1000" height="400" alt="image" src="https://github.com/user-attachments/assets/6c57a12c-b764-4e07-a2b6-a995ff429470" />
+
+
 
 # **9. How to check datafile location**
 
