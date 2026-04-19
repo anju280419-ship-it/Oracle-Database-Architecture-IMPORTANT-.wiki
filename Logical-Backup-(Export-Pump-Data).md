@@ -1,6 +1,6 @@
 # Logical Backup :
 
-## In logical backup we are taking backup in SQL formate. it can't be read becz it store in binary formate. in logical backup there is no redepository like Rman has in control file ( all information is there wiith control file like what and when backup is done). It is always be hot back no cold backup is there.
+## In logical backup we are taking backup in SQL format. it can't be read becz., it store in binary format. in logical backup there is no redepository like Rman has in control file ( all information is there with control file like what and when backup is done). It is always be hot back no cold backup is there.
 
 ## user: when we make a user it is called a user 
 
@@ -18,65 +18,142 @@
 
 # First Steps for logical backup is to create a directory.
 
-* first we have to create directories where we are going to store this expdp backup.
+## 1. * first we have to create directories where we are going to store this expdp backup.($ mkdir /u01/exp1backup -This is physical directory )
 
-## The directory /u01/oracle was created successfully using the mkdir command. After that, the ls -l command was used to verify the directory, and the output confirms that the directory exists and is currently empty in second terminal (Physcial directory)
+<img width="500" height="150" alt="image" src="https://github.com/user-attachments/assets/fd69a645-2532-4b5f-b5f8-908364de4a12" />
 
-<img width="900" height="250" alt="image" src="https://github.com/user-attachments/assets/b6543201-6863-47d6-8146-2307412487ee" />
+The directory /u01/exp1backup was created successfully using the mkdir command. After that, the ls -l command was used to verify the directory, and the output confirms that the directory exists and is currently empty.
+### This is physical directory which we have created.
 
-## In a second terminal session, I opened SQL*Plus, logged in as SYSDBA, and created a logical directory object named ORACLE_BACKUP pointing to the physical path /u01/oraclebackup for data export and import operations
+## 2. * As well as we have to create logical director also by using DDL statement.(sql> create directory  exp1_backup (directory name) as '/u01/exp1backup(the path of physical directory)
 
-<img width="1000" height="500" alt="image" src="https://github.com/user-attachments/assets/e2d989a7-ee01-4759-ba39-cc6de25de694" />
+## In a second terminal session, I opened SQL*Plus, logged in as SYSDBA, and created a logical directory object named exp1_back pointing to the physical path /u01/exp1backup for data export and import operations.
 
-## The DBA_DIRECTORIES view is used to check all directories available in the database, along with their names and physical paths.
+<img width="700" height="500" alt="image" src="https://github.com/user-attachments/assets/ae81b587-4db8-4243-a2d4-b0fedc4e2673" />
 
-<img width="1000" height="250" alt="image" src="https://github.com/user-attachments/assets/a0c74545-9892-4809-8af4-9d115f66ca28" />
+## If I want to see what all directories are there  in my database along with their names and physical paths for that there is a view - 
+## desc dba_directories 
 
-<img width="1200" height="500" alt="image" src="https://github.com/user-attachments/assets/2f4d65a1-0285-4318-b446-b97051df2e4f" />
+<img width="800" height="300" alt="image" src="https://github.com/user-attachments/assets/0b81c554-38cd-4256-ad22-4976b13137db" />
 
-## The SYSTEM user password was changed using the ALTER USER command, and read and write privileges on the directory ORACLE_BACKUP were successfully granted to the SYSTEM user.
+<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/d3bb4067-2f7e-4ecd-87b3-8dda4c8c307c" />
+<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/4f973707-134f-46b8-88bc-01e84a3b3a79" />
 
-<img width="800" height="250" alt="image" src="https://github.com/user-attachments/assets/5fe19775-9627-4333-ac04-157fc55cbb96" />
+## 3. * After creating directory now we have to grant read and write permission to the directory now we will take as system user for expdp or impdp. so, to change the password we use -
+## alter user system identified by oracle;
 
-## A full database logical backup was performed using Oracle Data Pump (expdp). A directory was created and required permissions were granted. The expdp command with full=y was used to export all database objects into a dump file, along with a log file for tracking, and parallel processing was used to improve performance
+<img width="700" height="150" alt="image" src="https://github.com/user-attachments/assets/5d99d9b4-8a00-4879-a5f6-c0f6f9d1e7c6" />
 
-<img width="1000" height="600" alt="image" src="https://github.com/user-attachments/assets/d0dc3efe-aefa-4624-8d07-53b8f0382e05" />
+## now give the grant permission of read and write to the logical directory (exp1_backup) which we have created.
+## grant read,write on directory exp1_backup to system;
 
-<img width="1000" height="600" alt="image" src="https://github.com/user-attachments/assets/165c832a-8e8d-45ce-91f2-4b99a16265a5" />
+<img width="800" height="200" alt="image" src="https://github.com/user-attachments/assets/c28448a1-44d4-443d-ad03-4ac76fb94340" />
 
-## After switching to the first terminal, the ls -l /u01/oraclebackup/ command was executed to verify the contents of the physical directory, confirming the presence of the export dump file and log file.
+## 4. * now we have to take logical backup for that we have to go to $prompt.
+## In $prompt we have to write expdp then user name and password(system/oracle) then directory = logical directory name (exp1_backup) and then we have to create a dumpfile = and we have to give a name of dumpfile ( say I am giving exp1_full.dmp) then we have to create a log file (if there is any error that error will be stored in logfile) = and we have to give log file name (say exp1log.log) and what type of backup we have to take that we have mention. suppose I want to take full backup then we have to use full=y. And I can faster the backup I can use parallel=4 and start the backup.
 
-<img width="1000" height="100" alt="image" src="https://github.com/user-attachments/assets/8e42c771-8f79-47c6-8b88-20ec4ea2280d" />
+## command for taking logical backup of full database:
 
-## This command was used to open and view the log file, allowing verification of the Data Pump export process and checking for any errors.
+## expdp system/oracle directory=exp1_backup dumpfile=exp1_full.dmp logfile=exp1log.log full=y parallel=4
 
-<img width="1430" height="60" alt="image" src="https://github.com/user-attachments/assets/9e6cde92-d6d5-493e-b96d-c036106ee13b" />
+<img width="1200" height="700" alt="image" src="https://github.com/user-attachments/assets/8b995caa-ae68-4f61-bf70-a12b2b7645fc" />
+<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/17a257a5-9c79-44f1-886d-5362453d19d7" />
+<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/6513bf60-38dd-4c61-afb5-7730ca1dc9d0" />
+<img width="1000" height="700" alt="image" src="https://github.com/user-attachments/assets/b4a42546-16d8-4934-bf7c-8a69be2c0cbe" />
 
-<img width="600" height="200" alt="image" src="https://github.com/user-attachments/assets/6a0daf5f-0da4-4782-8351-491c164b2c08" />
+## On 2nd terminal if I will see ls -l /u01/exp1backup/ I will get 2files this is my backup file one is dump file and another one is log file.
 
-## The expdp command was executed to perform a schema-level logical backup of the HR schema, generating a dump file and log file with parallel processing enabled.
+<img width="900" height="200" alt="image" src="https://github.com/user-attachments/assets/9ddb4e2b-f017-460b-bb1e-0fea1c515e2c" />
 
-<img width="1500" height="500" alt="image" src="https://github.com/user-attachments/assets/7610b6dd-0f2c-4097-bfbb-7c36f46bd382" />
+## we can not open the dump file because it is a binary file and it not readable & 
+## If we will open this log file **vi /u01/exp1backup/exp1log.log** we will able to see whatever backup we have taken.
 
-## After switching to the first terminal, this command was executed to verify the contents of the backup directory, and the output confirms that both full database and schema-level export dump files along with their respective log files were successfully created.
+<img width="1500" height="700" alt="image" src="https://github.com/user-attachments/assets/bdc4b95e-e295-4213-b7b9-d451b19f83bd" />
+<img width="1000" height="700" alt="image" src="https://github.com/user-attachments/assets/912673f5-240b-4f99-9fe2-d874bd38801c" />
 
-<img width="900" height="150" alt="image" src="https://github.com/user-attachments/assets/9708adac-1a69-4c58-b64e-f82ea8b2e7d0" />
+## And now we have successfully completed the logical backup of full database.
 
-## A single table backup was taken using the expdp utility by using the TABLES parameter, which exports only the required table into a dump file along with a log file for verification.
+# In same way We can take the backup of particular schema:
 
-<img width="1000" height="500" alt="image" src="https://github.com/user-attachments/assets/a4bf23bc-3164-44a2-af15-286d30708cf1" />
+## All the above mention 1-4 steps will be same .
 
-## After switching to the first terminal, the backup directory /u01/oraclebackup/ is properly configured and contains successful Oracle Data Pump exports, including full database, schema-level, and table-level backups. Each export has its corresponding .dmp file (data backup) and .log file (execution details), confirming that all backup jobs were completed successfully with proper logging.
+## command for taking logical backup of Schema for hr user:
 
-<img width="1000" height="200" alt="image" src="https://github.com/user-attachments/assets/5a90dd5f-ab75-4737-9a5e-ab57dfc64743" />
+## expdp system/oracle directory=exp1_backup dumpfile=exp1_schema.dmp logfile=exp1schema.log parallel=4 schemas=hr;
 
-## The USERS tablespace was successfully exported using Oracle Data Pump. Both dump and log files were created in the specified directory, confirming a successful and complete backup operation.
+<img width="1000" height="700" alt="image" src="https://github.com/user-attachments/assets/ac36e80f-f073-4f4c-9f26-e49ea1488b95" />
+<img width="900" height="250" alt="image" src="https://github.com/user-attachments/assets/dc253eb4-37aa-49fd-9698-f83d0c2cfabd" />
 
-<img width="885" height="488" alt="image" src="https://github.com/user-attachments/assets/77b533ca-739b-48d0-b004-def9379653ab" />
+## backup of all the hr tables, profile schema profile roll, privelages everything taken in the backup.
 
-## After switching to the first terminal,the Oracle Data Pump backup directory is properly configured and contains successful full, schema, table, and tablespace-level exports with corresponding log files, confirming proper backup management.
+## On 2nd terminal if I will see ls -l /u01/exp1backup/ I will get 2files this is my backup file one is dump file and another one is log file.
 
-<img width="876" height="201" alt="image" src="https://github.com/user-attachments/assets/f79d4c03-2d2e-46f3-93b1-7d36d261521a" />
+<img width="1000" height="250" alt="image" src="https://github.com/user-attachments/assets/0be2afea-6312-4fe9-9767-e1ae79143a3a" />
+
+## In this way we have successfully completed the logical backup for Schema.
+
+# Now if want to take the backup of a single table & as well as for multiple table then:
+
+## All the above mention 1-4 steps will be same .
+
+## command for taking logical backup of single & multiple table for hr.employees, hr.departments:
+
+## expdp system/oracle directory=exp1_backup dumpfile=exp1_table.dmp logfile=exp1table.log parallel=4 tables=hr.employees,hr.departments
+
+<img width="1000" height="550" alt="image" src="https://github.com/user-attachments/assets/4ffbc968-e289-44a4-8c7f-0fc477e17cbf" />
+
+## On 2nd terminal if I will see ls -l /u01/exp1backup/ I will get 2files this is my backup file one is dump file and another one is log file.
+
+<img width="800" height="300" alt="image" src="https://github.com/user-attachments/assets/c073cf5f-6931-4f7d-9b2b-0c4adccb0776" />
+
+## In this way we have successfully completed the logical backup for both the table.
+
+# Now say if I want to take the backup of tablespace for users,so
+
+## All the above mention 1-4 steps will be same .
+
+## command for taking logical backup of tablespace for users :
+
+## expdp system/oracle directory=exp1_backup dumpfile=exp1_tablespace.dmp logfile=exp1tablespace.log parallel=4 tablespaces=users
+
+<img width="1500" height="450" alt="image" src="https://github.com/user-attachments/assets/c9b530f1-1a6f-4be0-944c-ad2c007e57e7" />
+
+## On 2nd terminal if I will see ls -l /u01/exp1backup/ I will get 2files this is my backup file one is dump file and another one is log file.
+
+<img width="800" height="350" alt="image" src="https://github.com/user-attachments/assets/50b99094-40b9-4e86-b68b-20ac0e17bb05" />
+
+## This is how we have successfully completed the logical backup of tablespace for users.
+
+# Now say I want to take back of any query with the condition :
+## say I want to take the back of those employees whose salary is less than 8000
+
+## All the above mention 1-4 steps will be same .
+
+## command for taking logical backup of query with condition for users :
+
+## expdp system/oracle directory=exp1_backup dumpfile=exp1_query.dmp logfile=exp1query.log parallel=4 tables=hr.employees query='employees:"where salary < 8000"'
+
+<img width="1500" height="600" alt="image" src="https://github.com/user-attachments/assets/f2f13f56-de43-4c16-8944-0378017bc541" />
+
+## On 2nd terminal if I will see ls -l /u01/exp1backup/ I will get 2files this is my backup file one is dump file and another one is log file.
+
+# Now suppose I want to take Backup of multiple query with the condition 
+## say I want to take the back of those employees whose salary is less than 8000 and department
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## The HR.EMPLOYEES table was successfully exported using Oracle Data Pump with a query filter. The corrected syntax ensured proper execution and accurate extraction of only the required records, confirming a successful conditional backup.
 
