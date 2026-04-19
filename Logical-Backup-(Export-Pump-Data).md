@@ -1,12 +1,14 @@
 # Logical Backup :
 
-## In logical backup we are taking backup in SQL format. it can't be read becz., it store in binary format. in logical backup there is no redepository like Rman has in control file ( all information is there with control file like what and when backup is done). It is always be hot back no cold backup is there.
+## In logical backup we are taking backup which convert in SQL format in a dump file and there is no record with control file. It can't be read becz., it store in binary format. In logical backup there is no redepository like Rman has in control file ( all information is there with control file like what and when backup is done). In Rman we can take backup as well as we can restore also. but, in logical we take the backup with expdp and restore with impdp. Logical  is always be hot back no cold backup is there.
 
 ## user: when we make a user it is called a user 
 
 ## schema: when a user create a table or object it is called a schema.
 
-## In logical Backup we can take a full backup, we can take the entire database backup ,we can take backup of single tablespace , even we can take backup of a single row by giving some queries.
+## In Rman we can take full database back, data file backup, individual data file back, Archive log file back , tablespace backup. But, we can not take backup of particular user backup, particular table backup, particular location backup like - whose salary is more with rman we cant not the backup.
+
+## In logical Backup we can take a full backup, we can take individual user or multipal user backup, schema level backup, we can take the entire database backup ,individual table backup, we can take backup of single tablespace , even we can take backup of a single row by giving some queries or condition.
 
 ## In oracle 9i it was used as exp and imp for taking backup, but from oracle 10g onward oracle has introduce a DP. DP stands for Data Pump. It is a high speed of logical backup and migration utility include from oracle 10g. 
 
