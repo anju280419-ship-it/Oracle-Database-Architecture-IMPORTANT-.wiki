@@ -74,7 +74,19 @@ now  Scott user is created and I want this HR backup to store inside this Scott 
 
 ## impdp system/oracle directory=imp_backup dumpfile=exp1_schema.dmp logfile=sha1.log remap_schema=hr:scott
 
-<img width="1500" height="700" alt="image" src="https://github.com/user-attachments/assets/744ffdef-72bc-4c6d-9cfd-18f491b4199e" />
+<img width="1500" height="600" alt="image" src="https://github.com/user-attachments/assets/cef07dc1-a384-4216-b6bd-c620b76457c7" />
+
+<img width="1200" height="350" alt="image" src="https://github.com/user-attachments/assets/86fcf4d8-73c9-48f3-b553-ff4df281cccf" />
+
+## I was not having the user HR_NEW but after restore I can see the user
+
+<img width="2884" height="1350" alt="image" src="https://github.com/user-attachments/assets/5c801eba-b411-4d0f-9e6e-b01f5da97bf1" />
+
+But I want to know in which tablespace it is created then 
+
+<img width="900" height="700" alt="image" src="https://github.com/user-attachments/assets/1a48676f-88a3-4a2e-9860-35673f980249" />
+ it is created under sysaux tablespace under its original user.
+
 
 
 
