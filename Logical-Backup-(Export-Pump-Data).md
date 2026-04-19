@@ -49,7 +49,7 @@ The directory /u01/exp1backup was created successfully using the mkdir command. 
 
 <img width="800" height="200" alt="image" src="https://github.com/user-attachments/assets/c28448a1-44d4-443d-ad03-4ac76fb94340" />
 
-## 4. * now we have to take logical backup for that we have to go to $prompt.
+## 4. * now we have to take logical backup for that we have to go to $prompt & open expdp tool in open database.
 ## In $prompt we have to write expdp then user name and password(system/oracle) then directory = logical directory name (exp1_backup) and then we have to create a dumpfile = and we have to give a name of dumpfile ( say I am giving exp1_full.dmp) then we have to create a log file (if there is any error that error will be stored in logfile) = and we have to give log file name (say exp1log.log) and what type of backup we have to take that we have mention. suppose I want to take full backup then we have to use full=y. And I can faster the backup I can use parallel=4 and start the backup.
 
 ## command for taking logical backup of full database:
