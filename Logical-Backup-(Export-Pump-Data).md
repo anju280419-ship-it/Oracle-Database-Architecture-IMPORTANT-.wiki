@@ -125,7 +125,7 @@ The directory /u01/exp1backup was created successfully using the mkdir command. 
 ## This is how we have successfully completed the logical backup of tablespace for users.
 
 # Now say I want to take back of any query with the condition :
-## say I want to take the back of those employees whose salary is less than 8000
+## * say I want to take the back of those employees whose salary is less than 8000
 
 ## All the above mention 1-4 steps will be same .
 
@@ -137,48 +137,38 @@ The directory /u01/exp1backup was created successfully using the mkdir command. 
 
 ## On 2nd terminal if I will see ls -l /u01/exp1backup/ I will get 2files this is my backup file one is dump file and another one is log file.
 
+<img width="800" height="250" alt="image" src="https://github.com/user-attachments/assets/96103850-a215-4291-950c-077e698c6ed2" />
+ 
+## This is how we have successfully completed the logical backup of any query with the condition.
+
 # Now suppose I want to take Backup of multiple query with the condition 
-## say I want to take the back of those employees whose salary is less than 8000 and department
+## * say I want to take the back of those employees whose salary is less than 8000 and department less then 100.
 
+## All the above mention 1-4 steps will be same .
 
+## command for taking logical backup of multipal query with condition for users :
 
+## expdp system/oracle directory=exp1_backup dumpfile=exp1_multiquery.dmp logfile=exp1query.log tables=hr.employees,hr.departments query='employees:"where salary < 8000"' query='departments:"where department_id < 100"'
 
+<img width="1500" height="700" alt="image" src="https://github.com/user-attachments/assets/abd71074-9b8f-45ad-81e6-8bdde2fc52fd" />
 
+## On 2nd terminal if I will see ls -l /u01/exp1backup/ I will get 2files this is my backup file one is dump file and another one is log file.
 
+<img width="800" height="300" alt="image" src="https://github.com/user-attachments/assets/31d361da-a687-4ee6-ac93-e3eba06e0b89" />
 
+## now we have successfully completed the logical backup of multiple query with the condition.
 
+# Now we can make one file of all the above backups which we have taken and keep that file , and we can run that files. 
+## This file is called as PAR FILE.
+## Suppose I am creating Vi exp.par
 
+<img width="700" height="600" alt="image" src="https://github.com/user-attachments/assets/25d940a0-7231-4b55-8528-90d9a089deca" />
 
+## If I want to execute this Par File then - expdp system/oracle parfile=exp.par
 
+<img width="1200" height="700" alt="image" src="https://github.com/user-attachments/assets/d8efb51b-4fad-4da5-a960-b51e88bdc43c" />
 
+## This is how we have created our all backups.
 
-
-
-
-## The HR.EMPLOYEES table was successfully exported using Oracle Data Pump with a query filter. The corrected syntax ensured proper execution and accurate extraction of only the required records, confirming a successful conditional backup.
-
-<img width="890" height="499" alt="image" src="https://github.com/user-attachments/assets/18ad8598-bbce-4a50-92fc-b443a2929279" />
-
-## The HR.EMPLOYEES and HR.DEPARTMENTS tables were successfully exported using Oracle Data Pump with query filters. The export job executed correctly with conditional data extraction (salary < 8000 for employees and department_id < 100 for departments). The dump file was created successfully at /u01/oraclebackup/oracle_multiquery.dmp, and the job completed without errors, confirming a successful filtered backup operation.
-
-<img width="906" height="497" alt="image" src="https://github.com/user-attachments/assets/8a288958-7aa2-4f3c-bf5c-078e25c50d9d" />
-
-## The HR.EMPLOYEES table was exported successfully using a parameter file (oracle.par) with a query filter. The export executed without errors, but 0 rows were exported due to the condition (first_name LIKE 'p%') not matching any records. The dump file was created at /u01/oraclebackup/par_query1.dmp, confirming successful execution of a conditional export.
-
-<img width="910" height="22" alt="image" src="https://github.com/user-attachments/assets/0615ca1d-f870-4c86-915c-3095b9966215" />
-
-<img width="911" height="502" alt="image" src="https://github.com/user-attachments/assets/2def069e-d73f-4f5e-8fd5-4376ba7806a7" />
-
-<img width="918" height="490" alt="image" src="https://github.com/user-attachments/assets/4351cdd5-2ee2-4ad8-bd29-49085dcd4d06" />
-
-## After switching to the first terminal,the /u01/oraclebackup directory was verified successfully using the ls -l command. It contains multiple Oracle Data Pump dump files (.dmp) and corresponding log files (.log) for full, schema, table, tablespace, and query-based backups. The presence of files like oracle_full.dmp, oracle_schema.dmp, oracle_multiquery.dmp, and par_query1.dmp confirms that various backup operations were executed successfully and stored in the designated directory.
-
-<img width="893" height="316" alt="image" src="https://github.com/user-attachments/assets/7e4899cc-2e3b-4da1-aa3c-60eca68200d5" />
-
-
-
-
-
-
-
+If we want to keep keep all our log files or if we don't want to keep we can remove by rm /u01/exp1backup/*.log
 
