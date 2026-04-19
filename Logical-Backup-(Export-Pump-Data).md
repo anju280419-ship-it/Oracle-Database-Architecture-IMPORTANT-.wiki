@@ -168,6 +168,8 @@ The directory /u01/exp1backup was created successfully using the mkdir command. 
 
 <img width="1200" height="700" alt="image" src="https://github.com/user-attachments/assets/d8efb51b-4fad-4da5-a960-b51e88bdc43c" />
 
+<img width="800" height="300" alt="image" src="https://github.com/user-attachments/assets/31d361da-a687-4ee6-ac93-e3eba06e0b89" />
+
 ## This is how we have created our all backups.
 
 If we want to keep keep all our log files or if we don't want to keep we can remove by rm /u01/exp1backup/*.log
