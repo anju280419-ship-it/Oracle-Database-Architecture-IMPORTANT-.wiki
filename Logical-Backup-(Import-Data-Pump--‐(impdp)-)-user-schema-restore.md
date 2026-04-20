@@ -1,8 +1,8 @@
 
-Whatever backup we have taken by expdp, now if I want to restore a backup to a database then we have to use a impdp (Import Data Pump)
-In this also we have to follow all the same steps like we have done in expdP.
-in this we have to make a directory then 
-assign a user, who is responsible for restoring and we need only the dumb file from the backup, because dumb file contains the backup of database. No log file is needed.
+# Whatever backup we have taken by expdp, now if I want to restore a backup to a database then we have to use a impdp (Import Data Pump)
+## In this also we have to follow all the same steps like we have done in expdP.
+## In this we have to make a directory then 
+## assign a user, who is responsible for restoring and we need only the dumb file from the backup, because dumb file contains the backup of database. No log file is needed.
 
 ## now we have all the below mention backup file (.dmp file) .
 
