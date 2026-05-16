@@ -191,9 +191,21 @@ su grid
 
 <img width="1290" height="120" alt="image" src="https://github.com/user-attachments/assets/000c159b-7c05-4ac9-8a02-c984364d48c5" />
 
-Then we have to go to the bash profile the command is 
+Then we have to go to the bash profile the command is - vi .bash_profile
 
 Here we will set the environment 
+
+<img width="2006" height="1518" alt="image" src="https://github.com/user-attachments/assets/c762e07d-1efc-4319-84be-8fc5f75ca0d3" />
+
+now we will check the script is running or not the command is 
+env | grep ORA
+
+again we will go root su - root
+
+to unzip the file
+
+cd /u01/app/grid/product/19.3.0/grid_home/
+
 
 
 
